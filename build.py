@@ -52,6 +52,46 @@ def activity():
     print('GraphQL calendar',sum(api.values()))
     return api
 
+def collect_private():
+    """Only aggregate metrics leave this step. Never log URLs, bodies or credentials."""
+    from urllib.request import build_opener, HTTPRedirectHandler
+    from urllib.parse import quote
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self,*args,**kwargs):
+            return None
+    api=build_opener(NoRedirect())
+    token=os.environ.pop('PROFILE_STATS_TOKEN','').strip()
+    def read(route):
+        req=Request('https://api.github.com/'+route,headers={
+            'Authorization':'Bearer '+token,'Accept':'application/vnd.github+json',
+            'User-Agent':'profile-metadata'})
+        with api.open(req,timeout=20) as response:
+            return json.load(response)
+    try:
+        if not token or read('user')['login'].casefold()!=owner.casefold():
+            raise ValueError()
+        languages=collections.Counter()
+        stars=0
+        seen=set()
+        for page in range(1,101):
+            repos=read(f'user/repos?affiliation=owner&visibility=private&per_page=100&page={page}')
+            for repo in repos:
+                if not repo['private'] or repo['owner']['login'].casefold()!=owner.casefold() or repo['id'] in seen:
+                    continue
+                seen.add(repo['id'])
+                if repo['fork'] or repo['name'].casefold()==owner.casefold():
+                    continue
+                stars+=repo['stargazers_count']
+                languages.update(read('repos/'+quote(owner,safe='')+'/'+quote(repo['name'],safe='')+'/languages'))
+            if len(repos)<100:break
+        if not seen:
+            print('::warning::No owned private repositories were accessible. Check repository selection.')
+        Path(os.environ['RUNNER_TEMP'],'profile-totals.json').write_text(json.dumps([len(seen),stars,languages]))
+    except Exception as exc:
+        status=getattr(exc,'code',None)
+        print('::error::Private statistics unavailable. Check PROFILE_STATS_TOKEN and metadata access.',status if isinstance(status,int) else '')
+        raise SystemExit(1) from None
+
 def overview():
     try: user=json.loads(get('https://api.github.com/users/'+owner))
     except Exception:
@@ -75,7 +115,12 @@ def overview():
             for edge in r['languages']['edges']:langs[edge['node']['name']]+=edge['size']
         if not page['pageInfo']['hasNextPage']:break
         cursor=json.dumps(page['pageInfo']['endCursor'])
-    return user['public_repos'],stars,user['followers'],langs
+    private=0
+    if os.getenv('USE_PRIVATE_TOTALS')=='yes':
+        private,extra_stars,extra_langs=json.loads(Path(os.environ['RUNNER_TEMP'],'profile-totals.json').read_text())
+        langs.update(extra_langs)
+        stars+=extra_stars
+    return user['public_repos'],stars,user['followers'],langs,private
 
 def save(path,s):
     ET.fromstring(s)
@@ -166,7 +211,7 @@ def stack():
             out+='</p>\n'
     return out
 def graphs(daily,info,mode):
-    public,stars,followers,langs=info
+    public,stars,followers,langs,private=info
     dark=mode=='dark'
     bg,card,fg,muted,ac,palette=('#101827','#172133','#e4efff','#a8b9cf','#5fe1ef',['#202e46','#104352','#126b81','#18a3b6','#74efff']) if dark else ('#eef5fc','#fff','#132339','#486078','#006880',['#d7e4f2','#98e5dc','#4cc8c3','#0a9394','#005a68'])
     css="""<style>@keyframes up{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@keyframes breathe{50%{opacity:.58}}@keyframes grow{from{transform:scaleX(.02)}to{transform:scaleX(1)}}.bar{transform-origin:28px 0;animation:grow 1.1s ease-out}.card{animation:up .65s both}.hot{animation:breathe 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}}</style>"""
@@ -181,12 +226,12 @@ def graphs(daily,info,mode):
         best=max(best,streak)
     from datetime import datetime,timezone
     updated=datetime.now(timezone(timedelta(hours=5))).strftime('%d %b %Y · %H:%M UZT')
-    s=canvas(602)+text(28,47,'GITHUB STATS',30,ac)+text(28,76,'@'+owner,17,muted)+text(1050,48,'Updated '+updated,17,muted,'end')
+    s=canvas(602)+text(28,47,'GITHUB STATS',30,ac)+text(28,76,'@'+owner+(f'    /    {public} public  ·  {private} private' if private else ''),17,muted)+text(1050,48,'Updated '+updated,17,muted,'end')
     accents=[ac,'#f0bc48','#ac90ff','#43cf9e',ac] if dark else [ac,'#985900','#6942b5','#11775d',ac]
-    for j,(label,v) in enumerate(zip(['PUBLIC REPOS','TOTAL STARS','PUBLIC FOLLOWERS','CONTRIBUTIONS','CURRENT STREAK'],[public,stars,followers,sum(daily.values()),str(streak)+' d'])):
+    for j,(label,v) in enumerate(zip(['TOTAL REPOS' if private else 'PUBLIC REPOS','TOTAL STARS','PUBLIC FOLLOWERS','CONTRIBUTIONS','CURRENT STREAK'],[public+private,stars,followers,sum(daily.values()),str(streak)+' d'])):
         x=28+207*j
         s+=f'<g class="card" style="animation-delay:{j*.08}s"><rect x="{x}" y="99" width="195" height="96" rx="12" fill="{card}"/><rect x="{x}" y="113" width="4" height="68" rx="2" fill="{accents[j]}"/>'+text(x+15,129,label,15,muted)+text(x+15,173,v,33,accents[j])+'</g>'
-    s+=text(28,235,'TOP LANGUAGES',18,ac)+text(1050,235,'Public source repositories · by bytes',16,muted,'end')
+    s+=text(28,235,'TOP LANGUAGES',18,ac)+text(1050,235,'Public + selected private · non-fork source bytes' if private else 'Public source repositories · by bytes',16,muted,'end')
     colors={'Jupyter Notebook':'#DA5B0B','Python':'#3572A5','JavaScript':'#f1e05a','C++':'#f34b7d','Java':'#b07219','HTML':'#e34c26','CSS':'#663399','Shell':'#89e051','Other':'#8999b3'}
     try:
         raw=get('https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml')
@@ -275,4 +320,7 @@ def run():
 def picture(file,alt):
  return f'<picture>\n  <source media="(prefers-color-scheme: dark)" srcset="assets/{file}dark.svg">\n  <img width="100%" src="assets/{file}light.svg" alt="{alt}">\n</picture>\n'
 
-if __name__=='__main__':run()
+if __name__=='__main__':
+    import sys
+    if sys.argv[1:]==['--private']:collect_private()
+    else:run()
