@@ -12,14 +12,7 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: Platane/snk/svg-only@v3
-        continue-on-error: true
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          outputs: |
-            assets/snake-light.svg?color_snake=#7954dd
-            assets/snake-dark.svg?palette=github-dark&color_snake=#52e8ef
+      - uses: actions/checkout@v6
       - run: python3 build.py
         env:
           GH_TOKEN: ${{ github.token }}
