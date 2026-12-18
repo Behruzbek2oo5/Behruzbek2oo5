@@ -107,6 +107,18 @@
   <img alt="Melos" src="https://img.shields.io/badge/Melos-152036?style=for-the-badge&amp;logo=melos&amp;logoColor=51DAB2" height="29">
 </p>
 
+## GitHub activity
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
+  <img width="100%" src="assets/stats-light.svg" alt="GitHub activity and language usage">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/snake-dark.svg">
+  <img width="100%" src="assets/snake-light.svg" alt="Animated contribution calendar">
+</picture>
+
 ---
 
 [LinkedIn](https://www.linkedin.com/in/mashiripov-behruzbek/) · [GitHub](https://github.com/Behruzbek2oo5)
