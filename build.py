@@ -213,7 +213,7 @@ def stack():
 def graphs(daily,info,mode):
     public,stars,followers,langs,private=info
     dark=mode=='dark'
-    bg,card,fg,muted,ac,palette=('#101827','#172133','#e4efff','#a8b9cf','#5fe1ef',['#202e46','#104352','#126b81','#18a3b6','#74efff']) if dark else ('#eef5fc','#fff','#132339','#486078','#006880',['#d7e4f2','#98e5dc','#4cc8c3','#0a9394','#005a68'])
+    bg,card,fg,muted,ac,palette=('#10151f','#1a2232','#f1f5fc','#b0bfd3','#99bbff',['#222c3b','#184e46','#218462','#41c58a','#9bf3ba']) if dark else ('#f5f7fd','#ffffff','#172038','#485b78','#3557b5',['#e2e8f0','#aeebca','#63d297','#23985e','#066543'])
     css="""<style>@keyframes up{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@keyframes breathe{50%{opacity:.58}}@keyframes grow{from{transform:scaleX(.02)}to{transform:scaleX(1)}}.bar{transform-origin:28px 0;animation:grow 1.1s ease-out}.card{animation:up .65s both}.hot{animation:breathe 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}}</style>"""
     def canvas(h):
         return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 {h}" width="1080" height="{h}" font-family="DejaVu Sans,sans-serif" fill="{fg}">{css}<rect width="1080" height="{h}" rx="20" fill="{bg}"/>'
@@ -226,21 +226,17 @@ def graphs(daily,info,mode):
         best=max(best,streak)
     from datetime import datetime,timezone
     updated=datetime.now(timezone(timedelta(hours=5))).strftime('%d %b %Y · %H:%M UZT')
-    s=canvas(602)+text(28,47,'GITHUB STATS',30,ac)+text(28,76,'@'+owner+(f'    /    {public} public  ·  {private} private' if private else ''),17,muted)+text(1050,48,'Updated '+updated,17,muted,'end')
-    accents=[ac,'#f0bc48','#ac90ff','#43cf9e',ac] if dark else [ac,'#985900','#6942b5','#11775d',ac]
+    s=canvas(602)+text(28,47,'GitHub Stats',32,fg)+text(28,76,'@'+owner+(f'    /    {public} public  +  {private} private' if private else ''),19,muted)+text(1050,48,'Updated '+updated,17,muted,'end')
+    accents=[ac,'#fcd28a','#c2adff','#7ae4af','#a5bbff'] if dark else [ac,'#88520b','#6444ad','#086844',ac]
     for j,(label,v) in enumerate(zip(['TOTAL REPOS' if private else 'PUBLIC REPOS','TOTAL STARS','PUBLIC FOLLOWERS','CONTRIBUTIONS','CURRENT STREAK'],[public+private,stars,followers,sum(daily.values()),str(streak)+' d'])):
         x=28+207*j
         s+=f'<g class="card" style="animation-delay:{j*.08}s"><rect x="{x}" y="99" width="195" height="96" rx="12" fill="{card}"/><rect x="{x}" y="113" width="4" height="68" rx="2" fill="{accents[j]}"/>'+text(x+15,129,label,15,muted)+text(x+15,173,v,33,accents[j])+'</g>'
-    s+=text(28,235,'TOP LANGUAGES',18,ac)+text(1050,235,'Public + selected private · non-fork source bytes' if private else 'Public source repositories · by bytes',16,muted,'end')
-    colors={'Jupyter Notebook':'#DA5B0B','Python':'#3572A5','JavaScript':'#f1e05a','C++':'#f34b7d','Java':'#b07219','HTML':'#e34c26','CSS':'#663399','Shell':'#89e051','Other':'#8999b3'}
-    try:
-        raw=get('https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml')
-        colors.update(re.findall(r'^([^\s][^\n]*?):\n(?:(?:  [^\n]*)?\n)*?  color: "(#[A-Fa-f0-9]{6})"',raw,re.M))
-    except Exception:pass
+    s+=text(28,235,'Top languages',22,fg)+text(1050,235,'Public + private · by source bytes' if private else 'Public source repositories · by bytes',16,muted,'end')
+    colors={'TypeScript':'#759fff','Python':'#b29afa','JavaScript':'#f8ce77','Dart':'#5ad7bb','HTML':'#ff998a','Jupyter Notebook':'#f2a6d5','CSS':'#91d8fc','Vue':'#a7dd8c','Other':'#909cb2'}
     groups=langs.most_common(8)
     if len(langs)>8:groups.append(('Other',sum(langs.values())-sum(n for _,n in groups)))
     x=28
-    bar='<g class="bar">'
+    bar='<defs><clipPath id="track"><rect x="28" y="252" width="1024" height="14" rx="7"/></clipPath></defs><g class="bar" clip-path="url(#track)">'
     for j,(lang,n) in enumerate(groups):
         pct=n/sum(langs.values())
         width=1024*pct
@@ -274,13 +270,13 @@ def graphs(daily,info,mode):
         if n:targets.append((x+8,y+8))
     legend=text(815,230,'Less',15,muted)+text(1012,230,'More',15,muted)
     for j,col in enumerate(palette):legend+=f'<rect x="{863+j*28}" y="217" width="19" height="14" rx="3" fill="{col}"/>'
-    s+='<g transform="translate(0 357)">'+text(28,24,'CONTRIBUTION ACTIVITY',18,ac)+text(1050,24,f'Longest streak · {best} d',17,muted,'end')+labels
+    s+='<g transform="translate(0 357)">'+text(28,24,'Contribution activity',22,fg)+text(1050,24,f'Longest streak · {best} d',17,muted,'end')+labels
     for tile,w,n,x,y in cells:
         cls='hot' if n and n>=max(daily.values())*.75 else ''
         s+=f'<g style="animation:up .42s {w*.025}s both"><g class="{cls}">{tile}</g></g>'
     s+=legend+text(28,230,f'{len(targets)} active days    /    {dates[0]} – {dates[-1]}',16,muted)+'</g>'
     save('assets/dashboard-'+mode+'.svg',s+'</svg>')
-    snake=canvas(222)+text(28,29,'CONTRIBUTION SNAKE',18,ac)+labels
+    snake=canvas(222)+text(28,29,'Contribution snake',22,fg)+labels
     points=[(12,77)]
     times={}
     for x,y in targets+[(1066,191)]:
@@ -303,7 +299,7 @@ def graphs(daily,info,mode):
     for j in reversed(range(6)):
         coords=';'.join(f'{x} {y}' for x,y in ([points[0]]*j+points[:len(points)-j]))
         eyes='<circle cx="3" cy="-3" r="1.7" fill="#132033"/><circle cx="3" cy="3" r="1.7" fill="#132033"/>' if not j else ''
-        snake+=f'<g opacity="{1-j*.12}"><rect x="-8" y="-8" width="16" height="16" rx="5" fill="{ac if j else fg}"/>{eyes}<animateTransform attributeName="transform" type="translate" values="{coords}" dur="{duration}s" repeatCount="indefinite"/></g>'
+        snake+=f'<g opacity="{1-j*.12}"><rect x="-8" y="-8" width="16" height="16" rx="5" fill="{accents[2] if j else fg}"/>{eyes}<animateTransform attributeName="transform" type="translate" values="{coords}" dur="{duration}s" repeatCount="indefinite"/></g>'
     save('assets/snake-'+mode+'.svg',snake+'</g></svg>')
 
 def run():
@@ -313,7 +309,19 @@ def run():
     md=picture('','Behruzbek Mashiripov · AI & Software Engineering')+'\n## Tech Stack\n'+stack()
     md+='\n---\n\n'
     for key,alt in [('dashboard','GitHub stats, languages and contribution activity'),('snake','Animated contribution calendar')]:
-        md+=picture(key+'-',alt)+'\n'
+        import hashlib
+        names=[Path('assets',key+'-'+m+'.svg') for m in ('dark','light')]
+        sig=hashlib.sha256(b''.join(p.read_bytes() for p in names)).hexdigest()[:12]
+        prefix='live/'+key+'-'+sig+'-'
+        folder=Path('assets/live')
+        folder.mkdir(exist_ok=True)
+        previous=Path('README.md').read_text() if Path('README.md').exists() else ''
+        for p,m in zip(names,('dark','light')):
+            p.replace(Path('assets',prefix+m+'.svg'))
+        for p in folder.glob(key+'-*.svg'):
+            if sig not in p.name and p.name not in previous and re.fullmatch(key+r'-[0-9a-f]{12}-(dark|light)\.svg',p.name):
+                p.unlink()
+        md+=picture(prefix,alt)+'\n'
     md+=f'---\n\n[LinkedIn](https://www.linkedin.com/in/mashiripov-behruzbek/) · [GitHub](https://github.com/{owner})\n'
     Path('README.md').write_text(md)
 
