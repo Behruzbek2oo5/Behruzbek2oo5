@@ -56,6 +56,14 @@ def overview():
     try: user=json.loads(get('https://api.github.com/users/'+owner))
     except Exception:
         user=json.loads(subprocess.check_output(['gh','api','users/'+owner]))
+    try:
+        profile=get('https://github.com/'+owner)
+        anchor=re.search(r'<a\b[^>]*href="/'+re.escape(owner)+r'\?tab=followers"[^>]*>(.*?)</a>',profile,re.I|re.S)
+        if anchor:
+            visible=' '.join(unescape(re.sub('<[^>]*>', ' ',anchor[1])).split())
+            found=re.search(r'([\d,]+)\s+followers?\b',visible,re.I)
+            if found:user['followers']=int(found[1].replace(',',''))
+    except Exception:pass
     langs=collections.Counter()
     stars=0
     cursor='null'
@@ -118,8 +126,8 @@ def graphs(daily,info,mode):
         streak=streak+1 if daily[k] else 0
         best=max(best,streak)
     s=canvas(178)
-    for j,(label,v) in enumerate(zip(['Public repos','Stars','Followers','Contributions','Streak (d)','Best (d)'],[public,stars,followers,sum(daily.values()),streak,best])):
-        s+=text(24+j*154,36,label,17)+text(24+j*154,75,v,31,ac)
+    for j,(label,v) in enumerate(zip(['Public repos','Stars','Public followers','Contributions','Streak (d)','Best (d)'],[public,stars,followers,sum(daily.values()),streak,best])):
+        s+=text(24+j*154,36,label,15)+text(24+j*154,75,v,31,ac)
     x=24
     for j,(lang,n) in enumerate(langs.most_common(5)):
         pct=n/sum(langs.values())
