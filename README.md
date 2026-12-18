@@ -48,12 +48,9 @@
 <h3 align="center">Languages</h3>
 <p align="center">
   <img src="assets/icons/python.svg" height="34" alt="Python">
-  <img src="assets/icons/c.svg" height="34" alt="C">
   <img src="assets/icons/cplusplus.svg" height="34" alt="C++">
   <img src="assets/icons/java.svg" height="34" alt="Java">
   <img src="assets/icons/javascript.svg" height="34" alt="JavaScript">
-  <img src="assets/icons/typescript.svg" height="34" alt="TypeScript">
-  <img src="assets/icons/dart.svg" height="34" alt="Dart">
   <img src="assets/icons/sql.svg" height="34" alt="SQL">
 </p>
 
@@ -61,7 +58,6 @@
 <p align="center">
   <img src="assets/icons/fastapi.svg" height="34" alt="FastAPI">
   <img src="assets/icons/nodedotjs.svg" height="34" alt="Node.js">
-  <img src="assets/icons/dartfrog.svg" height="34" alt="Dart-Frog">
   <img src="assets/icons/websockets.svg" height="34" alt="WebSockets">
   <img src="assets/icons/jwt.svg" height="34" alt="JWT">
   <img src="assets/icons/ratelimiting.svg" height="34" alt="Rate-Limiting">
@@ -88,8 +84,6 @@
 <p align="center">
   <img src="assets/icons/linux.svg" height="34" alt="Linux">
   <img src="assets/icons/ubuntu.svg" height="34" alt="Ubuntu">
-  <img src="assets/icons/cachyos.svg" height="34" alt="CachyOS">
-  <img src="assets/icons/popos.svg" height="34" alt="Pop!_OS">
   <img src="assets/icons/bash.svg" height="34" alt="Bash">
   <img src="assets/icons/git.svg" height="34" alt="Git">
   <img src="assets/icons/github.svg" height="34" alt="GitHub">
@@ -102,7 +96,6 @@
   <img src="assets/icons/intellijidea.svg" height="34" alt="IntelliJ-IDEA">
   <img src="assets/icons/cursor.svg" height="34" alt="Cursor">
   <img src="assets/icons/claudecode.svg" height="34" alt="Claude-Code">
-  <img src="assets/icons/melos.svg" height="34" alt="Melos">
 </p>
 
 ## GitHub activity
