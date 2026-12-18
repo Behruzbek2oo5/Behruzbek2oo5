@@ -7,107 +7,109 @@
 
 <h3 align="center">Machine Learning</h3>
 <p align="center">
-  <img src="assets/icons/scikitlearn.svg" height="34" alt="Scikit-learn">
-  <img src="assets/icons/xgboost.svg" height="34" alt="XGBoost">
-  <img src="assets/icons/catboost.svg" height="34" alt="CatBoost">
-  <img src="assets/icons/lightgbm.svg" height="34" alt="LightGBM">
-  <img src="assets/icons/joblib.svg" height="34" alt="Joblib">
+  <img src="assets/brands/scikitlearn.svg" height="52" width="52" title="Scikit-learn" alt="Scikit-learn"> &nbsp;
+  <img src="assets/brands/xgboost.svg" height="52" width="52" title="XGBoost" alt="XGBoost"> &nbsp;
+  <img src="assets/brands/catboost.svg" height="52" width="52" title="CatBoost" alt="CatBoost"> &nbsp;
+  <img src="assets/brands/lightgbm.svg" height="52" width="52" title="LightGBM" alt="LightGBM"> &nbsp;
+  <img src="assets/brands/joblib.svg" height="52" width="52" title="Joblib" alt="Joblib"> &nbsp;
+<br><sub>Scikit-learn · XGBoost · CatBoost · LightGBM · Joblib</sub>
 </p>
 
 <h3 align="center">Deep Learning &amp; Computer Vision</h3>
 <p align="center">
-  <img src="assets/icons/pytorch.svg" height="34" alt="PyTorch">
-  <img src="assets/icons/tensorflow.svg" height="34" alt="TensorFlow">
-  <img src="assets/icons/keras.svg" height="34" alt="Keras">
-  <img src="assets/icons/opencv.svg" height="34" alt="OpenCV">
-  <img src="assets/icons/cuda.svg" height="34" alt="CUDA">
+  <img src="assets/brands/pytorch.svg" height="52" width="52" title="PyTorch" alt="PyTorch"> &nbsp;
+  <img src="assets/brands/tensorflow.svg" height="52" width="52" title="TensorFlow" alt="TensorFlow"> &nbsp;
+  <img src="assets/brands/keras.svg" height="52" width="52" title="Keras" alt="Keras"> &nbsp;
+  <img src="assets/brands/opencv.svg" height="52" width="52" title="OpenCV" alt="OpenCV"> &nbsp;
+  <img src="assets/brands/cuda.svg" height="52" width="52" title="CUDA" alt="CUDA"> &nbsp;
+<br><sub>PyTorch · TensorFlow · Keras · OpenCV · CUDA</sub>
 </p>
 
 <h3 align="center">Generative AI &amp; LLMs</h3>
 <p align="center">
-  <img src="assets/icons/openaiapi.svg" height="34" alt="OpenAI-API">
-  <img src="assets/icons/geminiapi.svg" height="34" alt="Gemini-API">
-  <img src="assets/icons/deepseekapi.svg" height="34" alt="DeepSeek-API">
-  <img src="assets/icons/huggingface.svg" height="34" alt="Hugging-Face">
-  <img src="assets/icons/langchain.svg" height="34" alt="LangChain">
-  <img src="assets/icons/ollama.svg" height="34" alt="Ollama">
+  <img src="assets/brands/openaiapi.svg" height="52" width="52" title="OpenAI API" alt="OpenAI API"> &nbsp;
+  <img src="assets/brands/geminiapi.svg" height="52" width="52" title="Gemini API" alt="Gemini API"> &nbsp;
+  <img src="assets/brands/deepseekapi.svg" height="52" width="52" title="DeepSeek API" alt="DeepSeek API"> &nbsp;
+  <img src="assets/brands/huggingface.svg" height="52" width="52" title="Hugging Face" alt="Hugging Face"> &nbsp;
+  <img src="assets/brands/langchain.svg" height="52" width="52" title="LangChain" alt="LangChain"> &nbsp;
+  <img src="assets/brands/ollama.svg" height="52" width="52" title="Ollama" alt="Ollama"> &nbsp;
+<br><sub>OpenAI API · Gemini API · DeepSeek API · Hugging Face · LangChain · Ollama</sub>
 </p>
 
 <h3 align="center">Data Science &amp; Notebooks</h3>
 <p align="center">
-  <img src="assets/icons/numpy.svg" height="34" alt="NumPy">
-  <img src="assets/icons/pandas.svg" height="34" alt="Pandas">
-  <img src="assets/icons/matplotlib.svg" height="34" alt="Matplotlib">
-  <img src="assets/icons/seaborn.svg" height="34" alt="Seaborn">
-  <img src="assets/icons/scipy.svg" height="34" alt="SciPy">
-  <img src="assets/icons/jupyter.svg" height="34" alt="Jupyter">
-  <img src="assets/icons/colab.svg" height="34" alt="Colab">
-  <img src="assets/icons/kaggle.svg" height="34" alt="Kaggle">
+  <img src="assets/brands/numpy.svg" height="52" width="52" title="NumPy" alt="NumPy"> &nbsp;
+  <img src="assets/brands/pandas.svg" height="52" width="52" title="Pandas" alt="Pandas"> &nbsp;
+  <img src="assets/brands/matplotlib.svg" height="52" width="52" title="Matplotlib" alt="Matplotlib"> &nbsp;
+  <img src="assets/brands/seaborn.svg" height="52" width="52" title="Seaborn" alt="Seaborn"> &nbsp;
+  <img src="assets/brands/scipy.svg" height="52" width="52" title="SciPy" alt="SciPy"> &nbsp;
+  <img src="assets/brands/jupyter.svg" height="52" width="52" title="Jupyter" alt="Jupyter"> &nbsp;
+  <img src="assets/brands/colab.svg" height="52" width="52" title="Colab" alt="Colab"> &nbsp;
+  <img src="assets/brands/kaggle.svg" height="52" width="52" title="Kaggle" alt="Kaggle"> &nbsp;
+<br><sub>NumPy · Pandas · Matplotlib · Seaborn · SciPy · Jupyter · Colab · Kaggle</sub>
 </p>
 
 <h3 align="center">Languages</h3>
 <p align="center">
-  <img src="assets/icons/python.svg" height="34" alt="Python">
-  <img src="assets/icons/cplusplus.svg" height="34" alt="C++">
-  <img src="assets/icons/java.svg" height="34" alt="Java">
-  <img src="assets/icons/javascript.svg" height="34" alt="JavaScript">
-  <img src="assets/icons/sql.svg" height="34" alt="SQL">
+  <img src="assets/brands/python.svg" height="52" width="52" title="Python" alt="Python"> &nbsp;
+  <img src="assets/brands/cplusplus.svg" height="52" width="52" title="C++" alt="C++"> &nbsp;
+  <img src="assets/brands/java.svg" height="52" width="52" title="Java" alt="Java"> &nbsp;
+  <img src="assets/brands/javascript.svg" height="52" width="52" title="JavaScript" alt="JavaScript"> &nbsp;
+  <img src="assets/brands/sql.svg" height="52" width="52" title="SQL" alt="SQL"> &nbsp;
 </p>
 
 <h3 align="center">Backend &amp; APIs</h3>
 <p align="center">
-  <img src="assets/icons/fastapi.svg" height="34" alt="FastAPI">
-  <img src="assets/icons/nodedotjs.svg" height="34" alt="Node.js">
-  <img src="assets/icons/websockets.svg" height="34" alt="WebSockets">
-  <img src="assets/icons/jwt.svg" height="34" alt="JWT">
-  <img src="assets/icons/ratelimiting.svg" height="34" alt="Rate-Limiting">
+  <img src="assets/brands/fastapi.svg" height="52" width="52" title="FastAPI" alt="FastAPI"> &nbsp;
+  <img src="assets/brands/nodedotjs.svg" height="52" width="52" title="Node.js" alt="Node.js"> &nbsp;
+  <img src="assets/brands/websockets.svg" height="52" width="52" title="WebSockets" alt="WebSockets"> &nbsp;
+  <img src="assets/brands/jwt.svg" height="52" width="52" title="JWT" alt="JWT"> &nbsp;
+  <img src="assets/brands/ratelimiting.svg" height="52" width="52" title="Rate Limiting" alt="Rate Limiting"> &nbsp;
+<br><sub>FastAPI · Node.js · WebSockets · JWT · Rate Limiting</sub>
 </p>
 
 <h3 align="center">Frontend</h3>
 <p align="center">
-  <img src="assets/icons/html5.svg" height="34" alt="HTML5">
-  <img src="assets/icons/css3.svg" height="34" alt="CSS3">
-  <img src="assets/icons/react.svg" height="34" alt="React">
-  <img src="assets/icons/nextdotjs.svg" height="34" alt="Next.js">
-  <img src="assets/icons/tailwindcss.svg" height="34" alt="Tailwind-CSS">
+  <img src="assets/brands/html5.svg" height="52" width="52" title="HTML5" alt="HTML5"> &nbsp;
+  <img src="assets/brands/css3.svg" height="52" width="52" title="CSS3" alt="CSS3"> &nbsp;
+  <img src="assets/brands/react.svg" height="52" width="52" title="React" alt="React"> &nbsp;
+  <img src="assets/brands/nextdotjs.svg" height="52" width="52" title="Next.js" alt="Next.js"> &nbsp;
+  <img src="assets/brands/tailwindcss.svg" height="52" width="52" title="Tailwind CSS" alt="Tailwind CSS"> &nbsp;
 </p>
 
 <h3 align="center">Databases &amp; Infrastructure</h3>
 <p align="center">
-  <img src="assets/icons/postgresql.svg" height="34" alt="PostgreSQL">
-  <img src="assets/icons/mysql.svg" height="34" alt="MySQL">
-  <img src="assets/icons/docker.svg" height="34" alt="Docker">
-  <img src="assets/icons/dockercompose.svg" height="34" alt="Docker-Compose">
+  <img src="assets/brands/postgresql.svg" height="52" width="52" title="PostgreSQL" alt="PostgreSQL"> &nbsp;
+  <img src="assets/brands/mysql.svg" height="52" width="52" title="MySQL" alt="MySQL"> &nbsp;
+  <img src="assets/brands/docker.svg" height="52" width="52" title="Docker" alt="Docker"> &nbsp;
+  <img src="assets/brands/dockercompose.svg" height="52" width="52" title="Docker Compose" alt="Docker Compose"> &nbsp;
+<br><sub>PostgreSQL · MySQL · Docker · Docker Compose</sub>
 </p>
 
 <h3 align="center">Systems &amp; Version Control</h3>
 <p align="center">
-  <img src="assets/icons/linux.svg" height="34" alt="Linux">
-  <img src="assets/icons/ubuntu.svg" height="34" alt="Ubuntu">
-  <img src="assets/icons/bash.svg" height="34" alt="Bash">
-  <img src="assets/icons/git.svg" height="34" alt="Git">
-  <img src="assets/icons/github.svg" height="34" alt="GitHub">
-  <img src="assets/icons/gitlab.svg" height="34" alt="GitLab">
+  <img src="assets/brands/linux.svg" height="52" width="52" title="Linux" alt="Linux"> &nbsp;
+  <img src="assets/brands/ubuntu.svg" height="52" width="52" title="Ubuntu" alt="Ubuntu"> &nbsp;
+  <img src="assets/brands/bash.svg" height="52" width="52" title="Bash" alt="Bash"> &nbsp;
+  <img src="assets/brands/git.svg" height="52" width="52" title="Git" alt="Git"> &nbsp;
+  <img src="assets/brands/github.svg" height="52" width="52" title="GitHub" alt="GitHub"> &nbsp;
+  <img src="assets/brands/gitlab.svg" height="52" width="52" title="GitLab" alt="GitLab"> &nbsp;
 </p>
 
 <h3 align="center">Developer Tools</h3>
 <p align="center">
-  <img src="assets/icons/vscode.svg" height="34" alt="VS-Code">
-  <img src="assets/icons/intellijidea.svg" height="34" alt="IntelliJ-IDEA">
-  <img src="assets/icons/cursor.svg" height="34" alt="Cursor">
-  <img src="assets/icons/claudecode.svg" height="34" alt="Claude-Code">
+  <img src="assets/brands/vscode.svg" height="52" width="52" title="VS Code" alt="VS Code"> &nbsp;
+  <img src="assets/brands/intellijidea.svg" height="52" width="52" title="IntelliJ IDEA" alt="IntelliJ IDEA"> &nbsp;
+  <img src="assets/brands/cursor.svg" height="52" width="52" title="Cursor" alt="Cursor"> &nbsp;
+  <img src="assets/brands/claudecode.svg" height="52" width="52" title="Claude Code" alt="Claude Code"> &nbsp;
+<br><sub>VS Code · IntelliJ IDEA · Cursor · Claude Code</sub>
 </p>
 
-## GitHub activity
+---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img width="100%" src="assets/stats-light.svg" alt="Public GitHub statistics">
-</picture>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img width="100%" src="assets/activity-light.svg" alt="Daily contributions, past year">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.svg">
+  <img width="100%" src="assets/dashboard-light.svg" alt="GitHub stats, languages and contribution activity">
 </picture>
 
 <picture>
