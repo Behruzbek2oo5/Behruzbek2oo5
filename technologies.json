@@ -3,10 +3,10 @@
 "Deep Learning & Computer Vision":"PyTorch TensorFlow Keras OpenCV CUDA",
 "Generative AI & LLMs":"OpenAI-API Gemini-API DeepSeek-API Hugging-Face LangChain Ollama",
 "Data Science & Notebooks":"NumPy Pandas Matplotlib Seaborn SciPy Jupyter Colab Kaggle",
-"Languages":"Python C C++ Java JavaScript TypeScript Dart SQL",
-"Backend & APIs":"FastAPI Node.js Dart-Frog WebSockets JWT Rate-Limiting",
+"Languages":"Python C++ Java JavaScript SQL",
+"Backend & APIs":"FastAPI Node.js WebSockets JWT Rate-Limiting",
 "Frontend":"HTML5 CSS3 React Next.js Tailwind-CSS",
 "Databases & Infrastructure":"PostgreSQL MySQL Docker Docker-Compose",
-"Systems & Version Control":"Linux Ubuntu CachyOS Pop!_OS Bash Git GitHub GitLab",
-"Developer Tools":"VS-Code IntelliJ-IDEA Cursor Claude-Code Melos"
+"Systems & Version Control":"Linux Ubuntu Bash Git GitHub GitLab",
+"Developer Tools":"VS-Code IntelliJ-IDEA Cursor Claude-Code"
 }
