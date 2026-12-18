@@ -84,6 +84,11 @@ def save(path,s):
 def badge(name):
     key=name.lower().replace('-','').replace('+','plus').replace('.','dot')
     path=Path('assets/brands/'+key+'.svg')
+    if key in ('seaborn','joblib','xgboost','catboost','lightgbm'):
+        revised=path.with_name(key+'-original.svg')
+        if not revised.exists() and path.exists() and 'data:image/' in path.read_text():
+            path.rename(revised)
+        path=revised
     if path.exists() and 'data-kind="brand"' in path.read_text():return path
     dev={'cplusplus':'cplusplus','nodedotjs':'nodejs','nextdotjs':'nextjs','vsCode':'vscode','intellijidea':'intellij','sql':'azuresqldatabase','dockercompose':'docker','websockets':'socketio','scikitlearn':'scikitlearn','jwt':'jwt','css3':'css3'}
     slug=dev.get(key,key)
