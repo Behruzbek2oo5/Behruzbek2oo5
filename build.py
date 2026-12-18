@@ -82,100 +82,158 @@ def save(path,s):
     Path(path).write_text(s)
 
 def badge(name):
-    key=name.lower().replace('-','').replace('+','plus').replace('.','dot').replace('!','').replace('_','')
-    label={'Scikit-learn':'Scikit-learn','Pop!_OS':'Pop!_OS','Rate-Limiting':'Rate limiting'}.get(name,name.replace('-',' '))
-    path=Path('assets/icons/'+key+'.svg')
-    if path.exists() and 'data-logo="yes"' in path.read_text():return path
-    slug={'cuda':'nvidia','openaiapi':'openai','geminiapi':'googlegemini','deepseekapi':'deepseek','colab':'googlecolab','vscode':'visualstudiocode','claudecode':'claude','dockercompose':'docker','dartfrog':'dart','java':'openjdk','jwt':'jsonwebtokens','sql':'sqlite','bash':'gnubash','html5':'html5','css3':'css','ubuntu':'ubuntu','websockets':'socketdotio'}.get(key,key)
-    color='#7dd3fc'
-    mark=f'<text x="21" y="25" text-anchor="middle" font-size="14" font-weight="bold" fill="{color}">{escape(label[:2].upper())}</text>'
-    ok='no'
-    try:
-        raw=get('https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/'+slug+'.svg')
-        p=ET.fromstring(raw).find('{http://www.w3.org/2000/svg}path').attrib['d']
-        mark=f'<path transform="translate(10 8)" fill="{color}" d="{escape(p)}"/>'
-        ok='yes'
-    except Exception:pass
-    width=50+len(label)*9
-    save(path,f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="40" data-logo="{ok}" font-family="DejaVu Sans,sans-serif"><rect width="100%" height="100%" rx="9" fill="#132239"/>{mark}<text x="42" y="25" font-size="14" fill="#edf5ff">{escape(label)}</text></svg>')
+    key=name.lower().replace('-','').replace('+','plus').replace('.','dot')
+    path=Path('assets/brands/'+key+'.svg')
+    if path.exists() and 'data-kind="brand"' in path.read_text():return path
+    dev={'cplusplus':'cplusplus','nodedotjs':'nodejs','nextdotjs':'nextjs','vsCode':'vscode','intellijidea':'intellij','sql':'azuresqldatabase','dockercompose':'docker','websockets':'socketio','scikitlearn':'scikitlearn','jwt':'jwt','css3':'css3'}
+    slug=dev.get(key,key)
+    simple={'cuda':'nvidia','geminiapi':'googlegemini','claudecode':'claude','colab':'googlecolab','jwt':'jsonwebtokens','openaiapi':'openai','deepseekapi':'deepseek','huggingface':'huggingface','bash':'gnubash','css3':'css','websockets':'socketdotio'}
+    bg='#202939'
+    if key in 'openaiapi github nextdotjs pandas numpy scikitlearn matplotlib jupyter bash linux huggingface langchain ollama cursor webSockets opencv scipy'.lower().split():bg='#f4f6fb'
+    primary={'openaiapi':'#10a37f','langchain':'#1c3c3c','ollama':'#111','cuda':'#76b900','claudecode':'#d97757','cursor':'#111','huggingface':'#ffcd40','scipy':'#0969da','seaborn':'#71afc1','colab':'#f9ab00','deepseekapi':'#4d6bfe','geminiapi':'#669df6','jwt':'#ee3ef5','kaggle':'#20beff','websockets':'#171717','css3':'#663399'}
+    lobes={'geminiapi':'gemini-color','deepseekapi':'deepseek-color','openaiapi':'openai','claudecode':'claude-color','huggingface':'huggingface-color','ollama':'ollama','cursor':'cursor','langchain':'langchain-color'}
+    urls=[]
+    if key in lobes:
+        urls.append('https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/'+lobes[key]+'.svg')
+    urls.append(f'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/{slug}/{slug}-original.svg')
+    urls.append('https://cdn.jsdelivr.net/npm/simple-icons@v13/icons/'+simple.get(key,key)+'.svg')
+    color=primary.get(key,'#70d5ee')
+    kind='custom'
+    for url in urls:
+        try:
+            raw=get(url)
+            root=ET.fromstring(raw)
+            if not root.tag.endswith('svg') or not root.get('viewBox'):continue
+            if re.search(r'<(?:script|foreignObject|image|style)\b|\bon\w+\s*=|href\s*=\s*["\x27](?!#)',raw,re.I):continue
+            if 'simple-icons' in url:root.set('fill',color)
+            root.attrib.update(x='9',y='9',width='46',height='46')
+            ET.register_namespace('','http://www.w3.org/2000/svg')
+            art=ET.tostring(root,encoding='unicode').replace('currentColor','#111' if bg=='#f4f6fb' else '#fff')
+            kind='brand'
+            break
+        except Exception:continue
+    if kind=='custom':
+        art='<path d="M12 45L25 24 37 36 52 16" fill="none" stroke="'+color+'" stroke-width="4"/>'+''.join(f'<circle cx="{x}" cy="{y}" r="5" fill="{color}"/>' for x,y in [(12,45),(25,24),(37,36),(52,16)])
+        art={
+        'ratelimiting':'<path d="M10 42a22 22 0 0 1 44 0" fill="none" stroke="#ffa55f" stroke-width="6"/><path stroke="#fff" stroke-width="4" d="M32 42l11-18"/><circle cx="32" cy="42" r="5" fill="#fff"/>',
+        'catboost':'<path fill="#fcda32" d="M10 15l15 9h14l15-9-4 29-18 10-18-10z"/><path stroke="#162234" stroke-width="4" d="M20 32l7 4m10 0 7-4"/>',
+        'lightgbm':'<path stroke="#a1db74" stroke-width="4" fill="none" d="M32 12v15H15v21m17-21h17v21M32 27v21"/>'+''.join(f'<circle cx="{x}" cy="48" r="6" fill="#7ece80"/>' for x in (15,32,49)),
+        'joblib':'<path stroke="#ffa44f" stroke-width="5" fill="none" d="M10 20h44v30H10zM23 20V10h18v10M10 33h44M32 29v10"/>',
+        'seaborn':''.join(f'<path fill="none" stroke="{c}" stroke-width="4" d="M8 {y}q12-16 24 0t24 0"/>' for y,c in [(22,'#9de2d9'),(32,'#60aec2'),(42,'#6691cd')])
+        }.get(key,art)
+    save(path,f'<svg xmlns="http://www.w3.org/2000/svg" data-kind="{kind}" viewBox="0 0 64 64" width="64" height="64"><title>{escape(name)}</title><rect width="64" height="64" rx="14" fill="{bg}"/>{art}</svg>')
     return path
 
 def stack():
-    Path('assets/icons').mkdir(exist_ok=True)
+    Path('assets/brands').mkdir(exist_ok=True)
     out=''
-    with ThreadPoolExecutor(6) as pool:
+    with ThreadPoolExecutor(7) as pool:
         for title,line in json.loads(Path('technologies.json').read_text()).items():
-            names=[n for n in line.split() if not (title=='Backend & APIs' and n in ('Django','REST'))]
+            names=line.split()
             out+='\n<h3 align="center">'+escape(title)+'</h3>\n<p align="center">\n'
+            labels=[]
             for n,path in zip(names,pool.map(badge,names)):
-                out+=f'  <img src="{path}" height="34" alt="{escape(n)}">\n'
+                label=n.replace('-',' ') if n!='Scikit-learn' else n
+                labels.append(label)
+                out+=f'  <img src="{path}" height="52" width="52" title="{label}" alt="{label}"> &nbsp;\n'
+            if title in ['Machine Learning','Backend & APIs','Generative AI & LLMs','Data Science & Notebooks','Deep Learning & Computer Vision','Databases & Infrastructure','Developer Tools']:
+                out+='<br><sub>'+' · '.join(labels)+'</sub>\n'
             out+='</p>\n'
     return out
-
 def graphs(daily,info,mode):
     public,stars,followers,langs=info
     dark=mode=='dark'
-    bg,fg,ac,palette=('#0d1728','#e3efff','#59e1ee',['#1b2a41','#135266','#138097','#26b8ba','#88f6df']) if dark else ('#f0f6fc','#142338','#006780',['#dae5f0','#98e5dc','#4cc8c3','#0a9394','#005a68'])
+    bg,card,fg,muted,ac,palette=('#101827','#172133','#e4efff','#a8b9cf','#5fe1ef',['#202e46','#104352','#126b81','#18a3b6','#74efff']) if dark else ('#eef5fc','#fff','#132339','#486078','#006880',['#d7e4f2','#98e5dc','#4cc8c3','#0a9394','#005a68'])
+    css="""<style>@keyframes up{from{opacity:.25;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}@keyframes breathe{50%{opacity:.58}}@keyframes grow{from{transform:scaleX(.02)}to{transform:scaleX(1)}}.bar{transform-origin:28px 0;animation:grow 1.1s ease-out}.card{animation:up .65s both}.hot{animation:breathe 3s ease-in-out infinite}@media(prefers-reduced-motion:reduce){*{animation:none!important}.moving{display:none}}</style>"""
     def canvas(h):
-        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 {h}" font-family="DejaVu Sans,sans-serif" fill="{fg}"><rect width="960" height="{h}" rx="18" fill="{bg}"/>'
-    def text(x,y,t,size=16,col=fg):
-        return f'<text x="{x}" y="{y}" font-size="{size}" fill="{col}">{escape(str(t))}</text>'
+        return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 {h}" width="1080" height="{h}" font-family="DejaVu Sans,sans-serif" fill="{fg}">{css}<rect width="1080" height="{h}" rx="20" fill="{bg}"/>'
+    def text(x,y,t,size=16,col=fg,anchor='start'):
+        return f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" fill="{col}">{escape(str(t))}</text>'
     dates=sorted(daily)
     streak=best=0
     for k in dates if daily[dates[-1]] else dates[:-1]:
         streak=streak+1 if daily[k] else 0
         best=max(best,streak)
-    s=canvas(178)
-    for j,(label,v) in enumerate(zip(['Public repos','Stars','Public followers','Contributions','Streak (d)','Best (d)'],[public,stars,followers,sum(daily.values()),streak,best])):
-        s+=text(24+j*154,36,label,15)+text(24+j*154,75,v,31,ac)
-    x=24
-    for j,(lang,n) in enumerate(langs.most_common(5)):
+    from datetime import datetime,timezone
+    updated=datetime.now(timezone(timedelta(hours=5))).strftime('%d %b %Y · %H:%M UZT')
+    s=canvas(602)+text(28,47,'GITHUB STATS',30,ac)+text(28,76,'@'+owner,17,muted)+text(1050,48,'Updated '+updated,17,muted,'end')
+    accents=[ac,'#f0bc48','#ac90ff','#43cf9e',ac] if dark else [ac,'#985900','#6942b5','#11775d',ac]
+    for j,(label,v) in enumerate(zip(['PUBLIC REPOS','TOTAL STARS','PUBLIC FOLLOWERS','CONTRIBUTIONS','CURRENT STREAK'],[public,stars,followers,sum(daily.values()),str(streak)+' d'])):
+        x=28+207*j
+        s+=f'<g class="card" style="animation-delay:{j*.08}s"><rect x="{x}" y="99" width="195" height="96" rx="12" fill="{card}"/><rect x="{x}" y="113" width="4" height="68" rx="2" fill="{accents[j]}"/>'+text(x+15,129,label,15,muted)+text(x+15,173,v,33,accents[j])+'</g>'
+    s+=text(28,235,'TOP LANGUAGES',18,ac)+text(1050,235,'Public source repositories · by bytes',16,muted,'end')
+    colors={'Jupyter Notebook':'#DA5B0B','Python':'#3572A5','JavaScript':'#f1e05a','C++':'#f34b7d','Java':'#b07219','HTML':'#e34c26','CSS':'#663399','Shell':'#89e051','Other':'#8999b3'}
+    try:
+        raw=get('https://raw.githubusercontent.com/github-linguist/linguist/main/lib/linguist/languages.yml')
+        colors.update(re.findall(r'^([^\s][^\n]*?):\n(?:(?:  [^\n]*)?\n)*?  color: "(#[A-Fa-f0-9]{6})"',raw,re.M))
+    except Exception:pass
+    groups=langs.most_common(8)
+    if len(langs)>8:groups.append(('Other',sum(langs.values())-sum(n for _,n in groups)))
+    x=28
+    bar='<g class="bar">'
+    for j,(lang,n) in enumerate(groups):
         pct=n/sum(langs.values())
-        width=912*pct
-        color=[ac,'#9384e5','#24b588','#efa440','#d77385'][j]
-        s+=f'<rect x="{x}" y="97" width="{width}" height="9" fill="{color}"/>'+text(24+182*j,132,lang[:12]+f' {pct:.1%}',14)
+        width=1024*pct
+        col=colors.get(lang,'#999aaa')
+        bar+=f'<rect x="{x}" y="252" width="{width}" height="14" fill="{col}"/>'
+        xx=34+342*(j%3)
+        yy=298+24*(j//3)
+        s+=f'<circle cx="{xx}" cy="{yy-5}" r="6" fill="{col}"/>'+text(xx+15,yy,f'{lang}  {pct:.1%}',16)
         x+=width
-    s+=text(24,160,'Top languages by bytes · public, non-fork repositories excluding this profile',14)
-    save('assets/stats-'+mode+'.svg',s+'</svg>')
+    s+=bar+'</g>'
     start=date.fromisoformat(dates[0])
     start-=timedelta(days=(start.weekday()+1)%7)
-    step=886/(((date.fromisoformat(dates[-1])-start).days//7)+1)
-    cells=''
+    step=1024/(((date.fromisoformat(dates[-1])-start).days//7)+1)
     labels=''
-    last=-60
     targets=[]
+    cells=[]
+    last=-60
     for k in dates:
         day=date.fromisoformat(k)
         week,row=divmod((day-start).days,7)
-        x=round(52+week*step,2)
-        y=75+row*17
-        if day.day==1 and x-last>48 and x<920:
-            labels+=text(x,62,day.strftime('%b'),14)
+        x=round(28+week*step,2)
+        y=69+row*19
+        if day.day==1 and x-last>49 and x<1018:
+            labels+=text(x,57,day.strftime('%b'),15,muted)
             last=x
         n=daily[k]
         level=sum(n>=a for a in [1,3,6,10])
-        cells+=f'<rect x="{x}" y="{y}" width="14" height="14" rx="3" fill="{palette[level]}"><title>{k} · {n}</title></rect>'
-        if n:targets.append((x+7,y+7))
-    for i,d in [(1,'Mo'),(3,'We'),(5,'Fr')]:labels+=text(15,87+17*i,d,13)
-    legend=text(670,219,'Less',14)+text(875,219,'More',14)
-    for j,col in enumerate(palette):legend+=f'<rect x="{717+j*28}" y="206" width="20" height="14" rx="3" fill="{col}"/>'
-    heat=canvas(236)+text(20,32,'CONTRIBUTION ACTIVITY',19,ac)+text(551,32,f'{sum(daily.values())} contributions · {dates[0]} – {dates[-1]}',15)+labels+cells+legend+text(20,219,f'{len(targets)} active days',15)
-    save('assets/activity-'+mode+'.svg',heat+'</svg>')
-    snake=canvas(213)+text(20,34,'CONTRIBUTION SNAKE',18,ac)+labels+cells
-    points=[(32,82)]
-    for x,y in targets+[(945,184)]:
+        edge=f' stroke="{ac}" stroke-width="2"' if k==dates[-1] else ''
+        tile=f'<rect x="{x}" y="{y}" width="16" height="16" rx="3" fill="{palette[level]}"{edge}><title>{k} · {n}</title></rect>'
+        cells.append((tile,week,n,x,y))
+        if n:targets.append((x+8,y+8))
+    legend=text(815,230,'Less',15,muted)+text(1012,230,'More',15,muted)
+    for j,col in enumerate(palette):legend+=f'<rect x="{863+j*28}" y="217" width="19" height="14" rx="3" fill="{col}"/>'
+    s+='<g transform="translate(0 357)">'+text(28,24,'CONTRIBUTION ACTIVITY',18,ac)+text(1050,24,f'Longest streak · {best} days',17,muted,'end')+labels
+    for tile,w,n,x,y in cells:
+        cls='hot' if n and n>=max(daily.values())*.75 else ''
+        s+=f'<g style="animation:up .42s {w*.025}s both"><g class="{cls}">{tile}</g></g>'
+    s+=legend+text(28,230,f'{len(targets)} active days    /    {dates[0]} – {dates[-1]}',16,muted)+'</g>'
+    save('assets/dashboard-'+mode+'.svg',s+'</svg>')
+    snake=canvas(222)+text(28,29,'CONTRIBUTION SNAKE',18,ac)+labels
+    points=[(12,77)]
+    times={}
+    for x,y in targets+[(1066,191)]:
         px,py=points[-1]
-        while abs(x-px)>1:
+        while x-px>1:
             px=min(px+step,x)
             points.append((round(px,2),py))
         while py!=y:
-            py+=17 if py<y else -17
+            py+=19 if py<y else -19
             points.append((x,py))
-    duration=max(14,len(points)*.11)
-    coords=';'.join(f'{x} {y}' for x,y in points)
-    snake+='<style>@media(prefers-reduced-motion:reduce){.moving{display:none}}</style><g class="moving">'
+        times[x,y]=len(points)-1
+    points.extend([points[-1]]*10)
+    duration=max(16,len(points)*.115)
+    for tile,w,n,x,y in cells:
+        snake+=tile
+        if n:
+            at=times[x+8,y+8]/(len(points)-1)
+            snake+=f'<rect class="moving" x="{x}" y="{y}" width="16" height="16" rx="3" fill="{palette[0]}" opacity="0"><animate attributeName="opacity" dur="{duration}s" values="0;0;1;1;0" keyTimes="0;{at};{at+.002};0.999;1" repeatCount="indefinite"/></rect>'
+    snake+='<g class="moving">'
     for j in reversed(range(6)):
-        snake+=f'<rect x="-7" y="-7" width="14" height="14" rx="5" fill="{ac if j else fg}" opacity="{1-j*.12}"><animateTransform attributeName="transform" type="translate" values="{coords}" dur="{duration}s" begin="{j*duration/len(points)}s" repeatCount="indefinite"/></rect>'
+        coords=';'.join(f'{x} {y}' for x,y in ([points[0]]*j+points[:len(points)-j]))
+        eyes='<circle cx="3" cy="-3" r="1.7" fill="#132033"/><circle cx="3" cy="3" r="1.7" fill="#132033"/>' if not j else ''
+        snake+=f'<g opacity="{1-j*.12}"><rect x="-8" y="-8" width="16" height="16" rx="5" fill="{ac if j else fg}"/>{eyes}<animateTransform attributeName="transform" type="translate" values="{coords}" dur="{duration}s" repeatCount="indefinite"/></g>'
     save('assets/snake-'+mode+'.svg',snake+'</g></svg>')
 
 def run():
@@ -183,8 +241,8 @@ def run():
     info=overview()
     for mode in ['dark','light']:graphs(daily,info,mode)
     md=picture('','Behruzbek Mashiripov · AI & Software Engineering')+'\n## Tech Stack\n'+stack()
-    md+='\n## GitHub activity\n\n'
-    for key,alt in [('stats','Public GitHub statistics'),('activity','Daily contributions, past year'),('snake','Animated contribution calendar')]:
+    md+='\n---\n\n'
+    for key,alt in [('dashboard','GitHub stats, languages and contribution activity'),('snake','Animated contribution calendar')]:
         md+=picture(key+'-',alt)+'\n'
     md+=f'---\n\n[LinkedIn](https://www.linkedin.com/in/mashiripov-behruzbek/) · [GitHub](https://github.com/{owner})\n'
     Path('README.md').write_text(md)
