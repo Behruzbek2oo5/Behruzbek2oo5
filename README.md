@@ -8,10 +8,10 @@
 <h3 align="center">Machine Learning</h3>
 <p align="center">
   <img src="assets/brands/scikitlearn.svg" height="52" width="52" title="Scikit-learn" alt="Scikit-learn"> &nbsp;
-  <img src="assets/brands/xgboost.svg" height="52" width="52" title="XGBoost" alt="XGBoost"> &nbsp;
-  <img src="assets/brands/catboost.svg" height="52" width="52" title="CatBoost" alt="CatBoost"> &nbsp;
-  <img src="assets/brands/lightgbm.svg" height="52" width="52" title="LightGBM" alt="LightGBM"> &nbsp;
-  <img src="assets/brands/joblib.svg" height="52" width="52" title="Joblib" alt="Joblib"> &nbsp;
+  <img src="assets/brands/xgboost-original.svg" height="52" width="52" title="XGBoost" alt="XGBoost"> &nbsp;
+  <img src="assets/brands/catboost-original.svg" height="52" width="52" title="CatBoost" alt="CatBoost"> &nbsp;
+  <img src="assets/brands/lightgbm-original.svg" height="52" width="52" title="LightGBM" alt="LightGBM"> &nbsp;
+  <img src="assets/brands/joblib-original.svg" height="52" width="52" title="Joblib" alt="Joblib"> &nbsp;
 <br><sub>Scikit-learn · XGBoost · CatBoost · LightGBM · Joblib</sub>
 </p>
 
@@ -41,7 +41,7 @@
   <img src="assets/brands/numpy.svg" height="52" width="52" title="NumPy" alt="NumPy"> &nbsp;
   <img src="assets/brands/pandas.svg" height="52" width="52" title="Pandas" alt="Pandas"> &nbsp;
   <img src="assets/brands/matplotlib.svg" height="52" width="52" title="Matplotlib" alt="Matplotlib"> &nbsp;
-  <img src="assets/brands/seaborn.svg" height="52" width="52" title="Seaborn" alt="Seaborn"> &nbsp;
+  <img src="assets/brands/seaborn-original.svg" height="52" width="52" title="Seaborn" alt="Seaborn"> &nbsp;
   <img src="assets/brands/scipy.svg" height="52" width="52" title="SciPy" alt="SciPy"> &nbsp;
   <img src="assets/brands/jupyter.svg" height="52" width="52" title="Jupyter" alt="Jupyter"> &nbsp;
   <img src="assets/brands/colab.svg" height="52" width="52" title="Colab" alt="Colab"> &nbsp;
