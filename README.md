@@ -55,8 +55,9 @@
   <img src="assets/brands/cplusplus.svg" height="52" width="52" title="C++" alt="C++"> &nbsp;
   <img src="assets/brands/java.svg" height="52" width="52" title="Java" alt="Java"> &nbsp;
   <img src="assets/brands/javascript.svg" height="52" width="52" title="JavaScript" alt="JavaScript"> &nbsp;
+  <img src="assets/brands/typescript.svg" height="52" width="52" title="TypeScript" alt="TypeScript"> &nbsp;
   <img src="assets/brands/sql.svg" height="52" width="52" title="SQL" alt="SQL"> &nbsp;
-<br><sub>Python · C++ · Java · JavaScript · SQL</sub>
+<br><sub>Python · C++ · Java · JavaScript · TypeScript · SQL</sub>
 </p>
 
 <h3 align="center">Backend &amp; APIs</h3>
@@ -111,13 +112,13 @@
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/live/dashboard-5dad57c0d96a-dark.svg">
-  <img width="100%" src="assets/live/dashboard-5dad57c0d96a-light.svg" alt="GitHub stats, languages and contribution activity">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/live/dashboard-91428fc38c77-dark.svg">
+  <img width="100%" src="assets/live/dashboard-91428fc38c77-light.svg" alt="GitHub stats, languages and contribution activity">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-abfc9667e31f-dark.svg">
-  <img width="100%" src="assets/live/snake-abfc9667e31f-light.svg" alt="Animated contribution calendar">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-a9e7db4b11de-dark.svg">
+  <img width="100%" src="assets/live/snake-a9e7db4b11de-light.svg" alt="Animated contribution calendar">
 </picture>
 
 ---
