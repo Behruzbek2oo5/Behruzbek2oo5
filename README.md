@@ -56,6 +56,7 @@
   <img src="assets/brands/java.svg" height="52" width="52" title="Java" alt="Java"> &nbsp;
   <img src="assets/brands/javascript.svg" height="52" width="52" title="JavaScript" alt="JavaScript"> &nbsp;
   <img src="assets/brands/sql.svg" height="52" width="52" title="SQL" alt="SQL"> &nbsp;
+<br><sub>Python · C++ · Java · JavaScript · SQL</sub>
 </p>
 
 <h3 align="center">Backend &amp; APIs</h3>
@@ -75,6 +76,7 @@
   <img src="assets/brands/react.svg" height="52" width="52" title="React" alt="React"> &nbsp;
   <img src="assets/brands/nextdotjs.svg" height="52" width="52" title="Next.js" alt="Next.js"> &nbsp;
   <img src="assets/brands/tailwindcss.svg" height="52" width="52" title="Tailwind CSS" alt="Tailwind CSS"> &nbsp;
+<br><sub>HTML5 · CSS3 · React · Next.js · Tailwind CSS</sub>
 </p>
 
 <h3 align="center">Databases &amp; Infrastructure</h3>
@@ -94,6 +96,7 @@
   <img src="assets/brands/git.svg" height="52" width="52" title="Git" alt="Git"> &nbsp;
   <img src="assets/brands/github.svg" height="52" width="52" title="GitHub" alt="GitHub"> &nbsp;
   <img src="assets/brands/gitlab.svg" height="52" width="52" title="GitLab" alt="GitLab"> &nbsp;
+<br><sub>Linux · Ubuntu · Bash · Git · GitHub · GitLab</sub>
 </p>
 
 <h3 align="center">Developer Tools</h3>
