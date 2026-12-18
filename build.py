@@ -162,8 +162,7 @@ def stack():
                 label=n.replace('-',' ') if n!='Scikit-learn' else n
                 labels.append(label)
                 out+=f'  <img src="{path}" height="52" width="52" title="{label}" alt="{label}"> &nbsp;\n'
-            if title in ['Machine Learning','Backend & APIs','Generative AI & LLMs','Data Science & Notebooks','Deep Learning & Computer Vision','Databases & Infrastructure','Developer Tools']:
-                out+='<br><sub>'+' · '.join(labels)+'</sub>\n'
+            out+='<br><sub>'+' · '.join(labels)+'</sub>\n'
             out+='</p>\n'
     return out
 def graphs(daily,info,mode):
