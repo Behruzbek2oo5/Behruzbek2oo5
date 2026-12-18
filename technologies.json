@@ -3,7 +3,7 @@
 "Deep Learning & Computer Vision":"PyTorch TensorFlow Keras OpenCV CUDA",
 "Generative AI & LLMs":"OpenAI-API Gemini-API DeepSeek-API Hugging-Face LangChain Ollama",
 "Data Science & Notebooks":"NumPy Pandas Matplotlib Seaborn SciPy Jupyter Colab Kaggle",
-"Languages":"Python C++ Java JavaScript SQL",
+"Languages":"Python C++ Java JavaScript TypeScript SQL",
 "Backend & APIs":"FastAPI Node.js WebSockets JWT Rate-Limiting",
 "Frontend":"HTML5 CSS3 React Next.js Tailwind-CSS",
 "Databases & Infrastructure":"PostgreSQL MySQL Docker Docker-Compose",
