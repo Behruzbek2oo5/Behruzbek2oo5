@@ -13,8 +13,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Aggregate private repository metadata
+        run: python3 build.py --private
+        env:
+          PROFILE_STATS_TOKEN: ${{ secrets.PROFILE_STATS_TOKEN }}
       - run: python3 build.py
         env:
+          USE_PRIVATE_TOTALS: 'yes'
           GH_TOKEN: ${{ github.token }}
       - run: |
           git config user.name "github-actions[bot]"
