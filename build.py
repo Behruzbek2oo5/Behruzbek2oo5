@@ -93,6 +93,27 @@ def badge(name):
     primary={'openaiapi':'#10a37f','langchain':'#1c3c3c','ollama':'#111','cuda':'#76b900','claudecode':'#d97757','cursor':'#111','huggingface':'#ffcd40','scipy':'#0969da','seaborn':'#71afc1','colab':'#f9ab00','deepseekapi':'#4d6bfe','geminiapi':'#669df6','jwt':'#ee3ef5','kaggle':'#20beff','websockets':'#171717','css3':'#663399'}
     lobes={'geminiapi':'gemini-color','deepseekapi':'deepseek-color','openaiapi':'openai','claudecode':'claude-color','huggingface':'huggingface-color','ollama':'ollama','cursor':'cursor','langchain':'langchain-color'}
     urls=[]
+    official={
+        'seaborn':'https://raw.githubusercontent.com/mwaskom/seaborn/master/doc/_static/logo-mark-darkbg.png',
+        'joblib':'https://raw.githubusercontent.com/joblib/joblib/main/doc/_static/joblib_logo.svg',
+        'xgboost':'https://xgboost.ai/images/logo/xgboost-logo-trimmed.png',
+        'catboost':'https://storage.mds.yandex.net/get-devtools-opensource/250854/catboost-logo.png',
+        'lightgbm':'https://raw.githubusercontent.com/lightgbm-org/LightGBM/master/docs/logo/LightGBM_logo_black_text_medium.png'}
+    if key in official:
+        import base64
+        try:
+            url=official[key]
+            with urlopen(url,timeout=12) as resp: raw=resp.read(1500000)
+            mime='png'
+            if url.endswith('svg'):
+                if not ET.fromstring(raw).tag.endswith('svg'):raise ValueError()
+                mime='svg+xml'
+            elif not raw.startswith(bytes.fromhex('89504e470d0a1a0a')):raise ValueError()
+            bg='#202939' if key=='seaborn' else '#fff'
+            encoded=base64.b64encode(raw).decode()
+            save(path,f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" data-kind="brand" viewBox="0 0 64 64" width="64" height="64"><title>{escape(name)}</title><rect width="64" height="64" rx="14" fill="{bg}"/><image x="4" y="4" width="56" height="56" xlink:href="data:image/{mime};base64,{encoded}"/></svg>')
+            return path
+        except Exception as err:print(key,type(err).__name__)
     if key in lobes:
         urls.append('https://cdn.jsdelivr.net/npm/@lobehub/icons-static-svg@latest/icons/'+lobes[key]+'.svg')
     urls.append(f'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/{slug}/{slug}-original.svg')
@@ -204,7 +225,7 @@ def graphs(daily,info,mode):
         if n:targets.append((x+8,y+8))
     legend=text(815,230,'Less',15,muted)+text(1012,230,'More',15,muted)
     for j,col in enumerate(palette):legend+=f'<rect x="{863+j*28}" y="217" width="19" height="14" rx="3" fill="{col}"/>'
-    s+='<g transform="translate(0 357)">'+text(28,24,'CONTRIBUTION ACTIVITY',18,ac)+text(1050,24,f'Longest streak · {best} days',17,muted,'end')+labels
+    s+='<g transform="translate(0 357)">'+text(28,24,'CONTRIBUTION ACTIVITY',18,ac)+text(1050,24,f'Longest streak · {best} d',17,muted,'end')+labels
     for tile,w,n,x,y in cells:
         cls='hot' if n and n>=max(daily.values())*.75 else ''
         s+=f'<g style="animation:up .42s {w*.025}s both"><g class="{cls}">{tile}</g></g>'
