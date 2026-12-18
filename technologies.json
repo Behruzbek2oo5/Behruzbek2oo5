@@ -1,0 +1,12 @@
+{
+"Machine Learning":"Scikit-learn XGBoost CatBoost LightGBM Joblib",
+"Deep Learning & Computer Vision":"PyTorch TensorFlow Keras OpenCV CUDA",
+"Generative AI & LLMs":"OpenAI-API Gemini-API DeepSeek-API Hugging-Face LangChain Ollama",
+"Data Science & Notebooks":"NumPy Pandas Matplotlib Seaborn SciPy Jupyter Colab Kaggle",
+"Languages":"Python C C++ Java JavaScript TypeScript Dart SQL",
+"Backend & APIs":"FastAPI Django Node.js Dart-Frog REST WebSockets JWT Rate-Limiting",
+"Frontend":"HTML5 CSS3 React Next.js Tailwind-CSS",
+"Databases & Infrastructure":"PostgreSQL MySQL Docker Docker-Compose",
+"Systems & Version Control":"Linux Ubuntu CachyOS Pop!_OS Bash Git GitHub GitLab",
+"Developer Tools":"VS-Code IntelliJ-IDEA Cursor Claude-Code Melos"
+}
