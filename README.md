@@ -112,8 +112,8 @@
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/live/dashboard-c7f6c686d279-dark.svg">
-  <img width="100%" src="assets/live/dashboard-c7f6c686d279-light.svg" alt="GitHub stats, languages and contribution activity">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/live/dashboard-427ccabfa2a8-dark.svg">
+  <img width="100%" src="assets/live/dashboard-427ccabfa2a8-light.svg" alt="GitHub stats, languages and contribution activity">
 </picture>
 
 <picture>
