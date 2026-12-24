@@ -112,13 +112,13 @@
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/live/dashboard-3b3f179c7ef5-dark.svg">
-  <img width="100%" src="assets/live/dashboard-3b3f179c7ef5-light.svg" alt="GitHub stats, languages and contribution activity">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/live/dashboard-e03a54f2c18f-dark.svg">
+  <img width="100%" src="assets/live/dashboard-e03a54f2c18f-light.svg" alt="GitHub stats, languages and contribution activity">
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-85583b269160-dark.svg">
-  <img width="100%" src="assets/live/snake-85583b269160-light.svg" alt="Animated contribution calendar">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/live/snake-9ac37c8e0972-dark.svg">
+  <img width="100%" src="assets/live/snake-9ac37c8e0972-light.svg" alt="Animated contribution calendar">
 </picture>
 
 ---
